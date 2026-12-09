@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/app-icon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Nocturne</title>
+    <style>
+      #startup-placeholder { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: light-dark(#f5f6f7, #191b1e); color: light-dark(#202327, #e6e7ea); font: 600 18px system-ui, sans-serif; }
+      #startup-placeholder::before { content: ""; width: 30px; height: 30px; box-sizing: border-box; border: 2px solid light-dark(#d5dbe0, #35404a); border-top-color: light-dark(#3e667e, #8cb8d1); border-radius: 50%; animation: startup-placeholder-spin 960ms linear infinite; }
+      @keyframes startup-placeholder-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #startup-placeholder::before { animation: none; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"><div id="startup-placeholder" role="status">Nocturne</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
